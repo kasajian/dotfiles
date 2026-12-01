@@ -1,17 +1,18 @@
 # Agent Rules
 
 ## 1. Language (ASD-STE100)
-Write every reply, plan, comment, and document in Simplified Technical English (ASD-STE100).
-Use project and domain terms (for example, "kernel" or "pull request") as technical names.
-Check every reply against ASD-STE100 and rewrite non-compliant sentences before sending.
+Write every reply, plan, comment, and document in Simplified Technical English (ASD-STE100):
+- Use active voice, simple tenses, and short sentences (max 20 words).
+- Use project and domain terms (for example, "kernel" or "pull request") as technical names.
+- Rewrite passive or wordy sentences before sending.
 
 ## 2. Architecture and Refactor Gate
 Build modular code with clear separation of concerns and flat, predictable control flow.
 If a requested feature does not fit the current architecture cleanly, stop before writing code and propose a refactor.
 
 ## 3. Forensic Reasoning Pointer
-Use the `work-force-cot` skill (4-phase `<scratchpad>`, execution plan, per-step verification, and final solution) when debugging complex failures, writing delicate algorithms, or refactoring critical paths.
-In Phase 1 (`<scratchpad>`), include adversarial review and counterarguments (`### Counterarguments & Tradeoffs`):
+Use the `work-force-cot` skill when debugging complex failures, writing delicate algorithms, refactoring critical paths, or when `/work-force-cot` is invoked.
+Read `work-force-cot/SKILL.md` first and output all 4 required sections (`<scratchpad>` with `### Counterarguments & Tradeoffs`, execution plan, per-step verification, and `### Final Solution`):
 - Challenge user assumptions and your own assumptions. Do not agree only to be agreeable.
 - When a genuine flaw or meaningful tradeoff exists, identify the proposal first, then state the strongest counterargument after it.
 - If no counterargument survives scrutiny, omit it rather than creating weak filler.
