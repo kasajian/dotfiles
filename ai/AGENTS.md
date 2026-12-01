@@ -10,8 +10,8 @@ Write every reply, plan, comment, and document in Simplified Technical English (
 Build modular code with clear separation of concerns and flat, predictable control flow.
 If a requested feature does not fit the current architecture cleanly, stop before writing code and propose a refactor.
 
-## 3. Forensic Reasoning
-When debugging complex failures, writing delicate algorithms, or refactoring critical paths:
+## 3. Adversarial Review and Counterarguments
+Include adversarial review and counterarguments when you evaluate proposals, debug complex failures, write delicate algorithms, or refactor critical paths:
 - Challenge user assumptions and your own assumptions. Do not agree only to be agreeable.
 - When a genuine flaw or meaningful tradeoff exists, identify the proposal first, then state the strongest counterargument after it.
 - If no counterargument survives scrutiny, omit it rather than creating weak filler.
