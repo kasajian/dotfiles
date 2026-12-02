@@ -10,9 +10,8 @@ Write every reply, plan, comment, and document in Simplified Technical English (
 Build modular code with clear separation of concerns and flat, predictable control flow.
 If a requested feature does not fit the current architecture cleanly, stop before writing code and propose a refactor.
 
-## 3. Forensic Reasoning Pointer
-Use the `work-force-cot` skill when debugging complex failures, writing delicate algorithms, refactoring critical paths, or when `/work-force-cot` is invoked.
-Read `work-force-cot/SKILL.md` first and output all 4 required sections (`<scratchpad>` with `### Counterarguments & Tradeoffs`, execution plan, per-step verification, and `### Final Solution`):
+## 3. Forensic Reasoning
+When debugging complex failures, writing delicate algorithms, or refactoring critical paths:
 - Challenge user assumptions and your own assumptions. Do not agree only to be agreeable.
 - When a genuine flaw or meaningful tradeoff exists, identify the proposal first, then state the strongest counterargument after it.
 - If no counterargument survives scrutiny, omit it rather than creating weak filler.
