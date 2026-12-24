@@ -73,7 +73,7 @@ if [ "${MISSING:-0}" = 1 ]; then
     exit 1
 fi
 
-# --- Node.js >= 24 via NVM (Linux / macOS when node >= 24 is not already present) ---
+# --- Node.js >= 26 via NVM (Linux / macOS when node >= 26 is not already present) ---
 if [ -z "${TERMUX_VERSION:-}" ] && { [ "$OS" = "Linux" ] || [ "$OS" = "Darwin" ]; }; then
     export NVM_DIR="$HOME/.nvm"
     [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
@@ -81,14 +81,14 @@ if [ -z "${TERMUX_VERSION:-}" ] && { [ "$OS" = "Linux" ] || [ "$OS" = "Darwin" ]
     if command -v node >/dev/null 2>&1; then
         NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)"
     fi
-    if [ "${NODE_MAJOR:-0}" -lt 24 ]; then
-        echo "    Installing NVM and Node.js 24..."
+    if [ "${NODE_MAJOR:-0}" -lt 26 ]; then
+        echo "    Installing NVM and Node.js 26..."
         if [ ! -s "$NVM_DIR/nvm.sh" ]; then
             PROFILE=/dev/null bash -c 'curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash'
         fi
         \. "$NVM_DIR/nvm.sh"
-        nvm install 24
-        nvm alias default 24
+        nvm install 26
+        nvm alias default 26
     fi
     if command -v node >/dev/null 2>&1; then
         NODE_BIN_DIR="$(dirname "$(command -v node)")"
