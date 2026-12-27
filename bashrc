@@ -57,8 +57,13 @@ elif [ -n "$ZSH_VERSION" ]; then
 fi
 
 # --- Language / Locale ---
-export LANG='en_US.UTF-8'
-export LC_ALL='en_US.UTF-8' 2>/dev/null || export LC_ALL='C.UTF-8'
+if command -v locale >/dev/null 2>&1 && ! locale -a 2>/dev/null | grep -qi '^en_US\.utf-\?8$'; then
+    export LANG='C.UTF-8'
+    export LC_ALL='C.UTF-8'
+else
+    export LANG='en_US.UTF-8'
+    export LC_ALL='en_US.UTF-8'
+fi
 
 # --- Color Support ---
 if [ -x /usr/bin/dircolors ] || [ -x /bin/dircolors ]; then
